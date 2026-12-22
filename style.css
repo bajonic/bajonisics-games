@@ -1,0 +1,24 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin:0;
+    background-color: olivedrab;
+    color:darkgray;
+    font-family:'Nunito',cursive;
+}
+.main-container{
+    text-align:center;
+}
+.game-container {
+    border: 2px solid #fff;
+    display:inline-block;
+    position: relative;
+}
+canvas{
+    background-color : #000
+}
+#gameInfo{
+    margin-top
+}

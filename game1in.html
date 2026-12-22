@@ -1,65 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-     <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tertris</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            background-color: darkolivegreen;
-            color:gray;
-            text-align:center;
-        }
-        button {
-            margin-top:775px ;
-            font-family:"Luckiest Guy",cursive;
-            font-size:16px;
-            color:darkgray;
-            background:olivedrab;
-            padding:16px 20px;
-            border:3px rgb(61, 59, 59); 
-            border-radius:12px;
-            text-decoration:none;
-            box-shadow: 5px 5px 0 rgb(61, 59, 59); 
-            transition:0.15s;
-        }
-        button:hover{
-            transform:translate(-3px -3px);
-            box-shadow: 8px 8px 0  rgb(61, 59, 59); 
-        }
-        .container {
-            display:inline-block;
-            width:40%;
-            height:750px;
-            background-color:olivedrab;
-            color:darkgrey;
-            border-radius:15px;
-        }
-        h2 {
-            
-            font-family:'Nunito',cursive;
-            color:darkgray;
-            transform:translatX(10px);
-            font-size:140%;
-            display:inline-block;
-            vertical-align:middle;
-            margin:15px 10px
-        }
-    </style>
+    <title>Tetris Game</title>
 </head>
 <body>
-    <div class="container">
-        <h2>game</h2>
+    <div class="main-container">
+        <div class="game-container">
+            <canvas id="tetrisCanvas"></canvas>
+        </div>
+        <div id="gameInfo">
+            <div id="score">Score : 0</div>
+            <button id="restartButton" style="display: none;"></button>
+        </div>
     </div>
-     <br>
-    <br>
-    <a href="file:///C:/Users/Tech%20aarohi/Documents/bajonisics%20games/index.html">
-    <div style="text-align:center;">  
-        <button >Play Different Game</button>
-         </a>
-    </div> 
-    <script src="script.js"></script>
+    <script src="script.js></script>
 </body>
 </html>
