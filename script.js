@@ -39,5 +39,25 @@ function drawBlock(x, y, color) {
 
 function drawBoard(){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
+    for (let y = 0; y < ROWS; y++) {
+        for(let x = 0; x < COLS; x++) {
+            if (baord[y][x]) {
+                drawBlock (x, y, baord [y][x]);
+            }
+        }
+    }
 }
+
+function drawTetromino(){
+    const shape= currentTetromino.shape;
+    const color= currentTetromino.color;
+    for(let y = 0; y < shape.length; y++) {
+        for(let x = 0; x < shape[y].length; x++) {
+            if (shape[y][x]) {
+                drawBlock(currentPos.x + x, currentPos.y + y, color);
+            }
+        }
+    }
+}
+
+function
