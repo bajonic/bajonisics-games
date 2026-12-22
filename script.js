@@ -17,4 +17,27 @@ const TETROMINOS = [
     { color: 'purple',shape: [[0, 1, 0], [1, 1, 1]] },
 ];
 
-let
+let board = Array.from({ length: ROWS}, () => Array(COLS).fill(null));
+let currentTetromino = getRandomeTetromino();
+let currentPos = { x: 3, y: 0};
+let score = 0;
+let interval = 400;
+let gameOver = false;
+let speedIncreasInterval = 10000;
+let lastSpeedIncrease = Date.now();
+
+function getRandomeTetromino() {
+    return TETROMINOS[Math.floor(Math.randome)];
+}
+
+function drawBlock(x, y, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+    ctx.strokeStyle = 'white';
+    ctx.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+}
+
+function drawBoard(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+}
