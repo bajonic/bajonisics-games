@@ -20,5 +20,19 @@ canvas{
     background-color : #000
 }
 #gameInfo{
-    margin-top
+    margin-top:10px;
+    color: #fff
+}
+#restartButton{
+    margin-top:10px;
+    margin-left:115px;
+    padding:5px 10px;
+    font-style:16px;
+    background-color:#333;
+    border:none;
+    justify-content:center;
+    cursor: pointer;
+}
+#restartButton:hover {
+    background-color:#555;
 }
