@@ -66,8 +66,25 @@ function hasCollision(xOffset, yOffset) {
         for (let x = 0; z < shape[y].length; x++) {
             if (shape[y][x] && (currentPos.x + x + xOffset < 0 ||
                 currentPos.x + x + xOffset >= COLS ||
+                currentPos.y + y + yOffset >= ROWS ||
+                board[currentPos.y + y + yOffset][currentPos.x + x + xOffset])) {
+                    return true;
+                }
+        }
+    }
+    return false;
+}
 
-            ))
+function mergeTetromino() {
+    const shape = currentTetromino.shape;
+    const color = currentTetromino.color;
+    for (let y = 0; y < shape.length; y++) {
+        for ( let x = 0; x < shape[y].length; x++) {
+            if (shape[y][x]) {
+                board[currentPos.y + y][currentPos.x + x] = color; 
+            }
         }
     }
 }
+
+function
