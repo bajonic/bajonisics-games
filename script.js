@@ -91,7 +91,7 @@ function removeRows() {
     let linesRemoved = 0;
     for (let y = ROWS - 1; y >= 0; y--) {
         if (board[y].every(cell => cell)) {
-            board.splice(y; 1);
+            board.splice(y= 1);
             board.unshift(Array(COLS).fill(null));
             linesRemoved++;
             y++;
@@ -116,6 +116,11 @@ function moveDown() {
     }else {
         mergeTetromino();
         removeRows();
-        
+        currentTetromino = getRandomeTetromino();
+        currentPos = { x: 3, y: 0 }; 
+        if(hasCollision(0, 0)) {
+            gameOver = true;
+            document.getElementById('restartButton').style.display = 'block;'
+        }   
     }
-}
+}       
