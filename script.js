@@ -50,7 +50,7 @@ function drawBoard(){
 
 function drawTetromino(){
     const shape= currentTetromino.shape;
-    const color= currentTetromino.color;
+    const color= currentTetromino.color;S
     for(let y = 0; y < shape.length; y++) {
         for(let x = 0; x < shape[y].length; x++) {
             if (shape[y][x]) {
@@ -60,4 +60,14 @@ function drawTetromino(){
     }
 }
 
-function
+function hasCollision(xOffset, yOffset) {
+    const shape = currentTetromino.shape;
+    for (let y = 0; y < shape.length; y++) {
+        for (let x = 0; z < shape[y].length; x++) {
+            if (shape[y][x] && (currentPos.x + x + xOffset < 0 ||
+                currentPos.x + x + xOffset >= COLS ||
+
+            ))
+        }
+    }
+}
