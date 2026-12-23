@@ -123,4 +123,60 @@ function moveDown() {
             document.getElementById('restartButton').style.display = 'block;'
         }   
     }
-}       
+}      
+
+function move(offsetX) {
+    if (!hasCollision(offsetX, 0)) {
+        currentPos.x += offsetX;
+    }
+}
+function increasSpeed(){
+    const now = Date.now();
+    lastSpeedIncrease = now;
+    interval = Math.max(500, interval - 20);
+}
+
+function gameLoop() {
+    if (gameOver) return;
+
+    drawBlock();
+    drawTetromino();
+    moveDown();
+    increasSpeed();
+    setTimeout(gameLoop, interval);
+}
+
+document.addEventListener('keydown', (event) => {
+    if (gameOver) return;
+
+    switch (event.key) {
+        case 'ArrowLeft':
+            move(-1);
+            break;
+        case 'ArrowRight':
+            move(1);
+            break;
+        case 'ArrowDown':
+            moveDown();
+            break;
+        case 'Arrowup':
+            rotateTetromino();
+            break;
+    }
+});
+
+document.getElementById('restartButton').addEventListener('click', () => {
+    board = Array.from ({ length: ROWS }, () => Array(COLS).fill(null));
+    currentTetromino = getRandomeTetromino();
+    currentPos = { x: 3, y: 0};
+    score = 0;
+    interval = 1000;
+    gameOver = false;
+
+    document.getElementById('restartButton').style.display = 'now';
+    document.getElementById('scor').textContent = 'Score: $(score';
+    lastSpeedIncrease = Date.now();
+    gameLoop();
+});
+
+gameLoop();
