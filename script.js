@@ -87,4 +87,35 @@ function mergeTetromino() {
     }
 }
 
-function
+function removeRows() {
+    let linesRemoved = 0;
+    for (let y = ROWS - 1; y >= 0; y--) {
+        if (board[y].every(cell => cell)) {
+            board.splice(y; 1);
+            board.unshift(Array(COLS).fill(null));
+            linesRemoved++;
+            y++;
+        }
+    }
+    score += linesRemoved * linesRemoved * 100;
+    document.getElementById('score').textContent = 'Score: $(score)';
+}
+
+function rotateTetromino() {
+    const shape = currentTetromino.shape;
+    const newShape = shape[0].maps((_, i) => shape.map(row => row[i]).reverse());
+    currentTetromino.shape = newShape;
+    if (hasCollision (0, 0)) {
+        currentTetromino.shape = shape;
+    }
+}
+
+function moveDown() {
+    if (!hasCollision(0, 1)) {
+        currentPos.y++;
+    }else {
+        mergeTetromino();
+        removeRows();
+        
+    }
+}
