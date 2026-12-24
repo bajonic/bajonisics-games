@@ -1,38 +1,32 @@
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin:0;
-    background-color: olivedrab;
-    color:darkgray;
-    font-family:'Nunito',cursive;
+    background: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+    font-family: Arial, sans-serif;
+    text-align: center;
 }
-.main-container{
-    text-align:center;
+
+h1 {
+    color: black;
+    font-size: 30px;
 }
-.game-container {
-    border: 2px solid #fff;
-    display:inline-block;
-    position: relative;
+
+canvas {
+    background: white;
+    border: 1px solid black;
+    box-shadow: none;
 }
-canvas{
-    background-color : #000
-}
-#gameInfo{
-    margin-top:10px;
-    color: #fff
-}
-#restartButton{
-    margin-top:10px;
-    margin-left:115px;
-    padding:5px 10px;
-    font-style:16px;
-    background-color:#333;
-    border:none;
-    justify-content:center;
+
+button {
+    background: lightgray;
+    color: black;
+    border: 1px solid gray;
+    padding: 5px 10px;
+    margin: 5px;
+    font-size: 14px;
     cursor: pointer;
 }
-#restartButton:hover {
-    background-color:#555;
+
+#score {
+    color: black;
+    font-size: 16px;
 }
