@@ -27,5 +27,42 @@ function gameloop() {
         growth += 2;
         speed = Math.max(50, speed - 10);
     }
-    
+
+    moveSnake();
+    drawCanvas();
+    drawSnake();
+    drawFood();
+    setTimeout(gameloop, speed);
+}
+
+function drawCanvas() {
+    ctx.fillStyle = 'black';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+function drawSnake() {
+    ctx.fillstyle = 'lime';
+    snake.forEach(segment => ctx.fillRect(segment.x, segment.y, boxSize, boxSize));
+}
+
+function drawFood() {
+    ctx.fillstyle = 'red';
+    ctx.fillRect(food.x, food.y, boxSize, boxSize);
+}
+
+function moveSnake() {
+    const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+    snake.unshift(head);
+
+    if (growth > 0 ) {
+        growth--;
+    }  else {
+        snake.pop();
+    }
+}
+function changeDirection(event) {
+    const key = event.keyCode;
+    if (key === 37 && direction.x === 0) {
+        direction = { x: -boxSize, y: 0 };
+    }
 }
