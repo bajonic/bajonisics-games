@@ -64,5 +64,17 @@ function changeDirection(event) {
     const key = event.keyCode;
     if (key === 37 && direction.x === 0) {
         direction = { x: -boxSize, y: 0 };
+    }else if (key === 38 && direction.y === 0) {
+        direction = { x: 0, y: -boxSize};
+    }else if (key === 39 && direction.x === 0) {
+        direction = { x: boxSize, y: 0 };
+    }else if (key === 40 && direction.y === 0) {
+        direction = { x: 0, y: boxSize};
     }
+}
+
+function spawnFood() {
+    const x = Math.floor(Math.random() * (canvas.width / boxSize)) * boxSize;
+    const y = Math.floor(Math.random() * (canvas.heigth / boxSize)) * boxSize;
+    return { x, y };
 }
