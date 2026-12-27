@@ -78,3 +78,21 @@ function spawnFood() {
     const y = Math.floor(Math.random() * (canvas.heigth / boxSize)) * boxSize;
     return { x, y };
 }
+
+function hasCollided() {
+    const head = snake[0];
+    return head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.heigth
+    || snake.slice(1).some(segment => segment.x === head.x && segment.y === head.y);
+}
+
+function hasEatenFood() {
+    return snake[0].x === food.x && snake[0].y === food.y;
+}
+
+function showGameOver() {
+    document.getElementById('restartButton').style.displasy = 'black';
+    direction = { x: 0, y: 0 };
+}
+ function resetGame() {
+    snake
+ }
