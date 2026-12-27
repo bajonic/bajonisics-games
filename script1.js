@@ -1,3 +1,4 @@
+
 const canvas = document.getElementById('gamecanvas');
 const ctx = canvas.getContext('2d');
 
@@ -11,27 +12,32 @@ let food = spawnFood();
 let score = 0;
 let growth = 0;
 let speed = 200;
+let gameRunning = true;
 
 document.addEventListener('keydown', changeDirection);
 
 function gameloop() {
+    if (!gameRunning) return;
+
+    moveSnake();
+
     if (hasCollided()) {
         showGameOver();
-        return
+        return;
     }
 
     if (hasEatenFood()) {
         score += 10;
         document.getElementById('score').innerText = score;
-        food = spawnFood();
         growth += 2;
         speed = Math.max(50, speed - 10);
+        food = spawnFood();
     }
 
-    moveSnake();
     drawCanvas();
     drawSnake();
     drawFood();
+
     setTimeout(gameloop, speed);
 }
 
@@ -41,48 +47,75 @@ function drawCanvas() {
 }
 
 function drawSnake() {
-    ctx.fillstyle = 'lime';
-    snake.forEach(segment => ctx.fillRect(segment.x, segment.y, boxSize, boxSize));
+    ctx.fillStyle = 'lime';
+    snake.forEach(segment => {
+        ctx.fillRect(segment.x, segment.y, boxSize, boxSize);
+    });
 }
 
 function drawFood() {
-    ctx.fillstyle = 'red';
+    ctx.fillStyle = 'red';
     ctx.fillRect(food.x, food.y, boxSize, boxSize);
 }
 
 function moveSnake() {
-    const head = { x: snake[0].x + direction.x, y: snake[0].y + direction.y };
+    if (direction.x === 0 && direction.y === 0) return;
+
+    const head = {
+        x: snake[0].x + direction.x,
+        y: snake[0].y + direction.y
+    };
+
     snake.unshift(head);
 
-    if (growth > 0 ) {
+    if (growth > 0) {
         growth--;
-    }  else {
+    } else {
         snake.pop();
     }
 }
+
 function changeDirection(event) {
-    const key = event.keyCode;
-    if (key === 37 && direction.x === 0) {
+    const key = event.key;
+
+    if (key === 'ArrowLeft' && direction.x === 0) {
         direction = { x: -boxSize, y: 0 };
-    }else if (key === 38 && direction.y === 0) {
-        direction = { x: 0, y: -boxSize};
-    }else if (key === 39 && direction.x === 0) {
+    } else if (key === 'ArrowUp' && direction.y === 0) {
+        direction = { x: 0, y: -boxSize };
+    } else if (key === 'ArrowRight' && direction.x === 0) {
         direction = { x: boxSize, y: 0 };
-    }else if (key === 40 && direction.y === 0) {
-        direction = { x: 0, y: boxSize};
+    } else if (key === 'ArrowDown' && direction.y === 0) {
+        direction = { x: 0, y: boxSize };
     }
 }
 
 function spawnFood() {
-    const x = Math.floor(Math.random() * (canvas.width / boxSize)) * boxSize;
-    const y = Math.floor(Math.random() * (canvas.heigth / boxSize)) * boxSize;
-    return { x, y };
+    let position;
+
+    do {
+        position = {
+            x: Math.floor(Math.random() * (canvas.width / boxSize)) * boxSize,
+            y: Math.floor(Math.random() * (canvas.height / boxSize)) * boxSize
+        };
+    } while (snake.some(segment =>
+        segment.x === position.x && segment.y === position.y
+    ));
+
+    return position;
 }
 
 function hasCollided() {
     const head = snake[0];
-    return head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.heigth
-    || snake.slice(1).some(segment => segment.x === head.x && segment.y === head.y);
+
+    return (
+        head.x < 0 ||
+        head.x >= canvas.width ||
+        head.y < 0 ||
+        head.y >= canvas.height ||
+        snake.slice(1).some(segment =>
+            segment.x === head.x && segment.y === head.y
+        )
+    );
 }
 
 function hasEatenFood() {
@@ -90,9 +123,29 @@ function hasEatenFood() {
 }
 
 function showGameOver() {
-    document.getElementById('restartButton').style.displasy = 'black';
-    direction = { x: 0, y: 0 };
+    gameRunning = false;
+    document.getElementById('restartBtn').style.display = 'block';
 }
- function resetGame() {
-    snake
- }
+
+function resetGame() {
+    snake = [{ x: 200, y: 200 }];
+    direction = { x: 0, y: 0 };
+    food = spawnFood();
+    score = 0;
+    growth = 0;
+    speed = 200;
+    gameRunning = true;
+
+    document.getElementById('score').innerText = score;
+    document.getElementById('restartBtn').style.display = 'none';
+
+    drawCanvas();
+    drawSnake();
+    drawFood();
+
+    gameloop();
+}
+
+drawCanvas();
+drawSnake();
+drawFood();
