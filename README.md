@@ -1,29 +1,45 @@
-hello welcome to bajonisics games
+PLAY BAJONISICS GAMES! 
+<img width="1750" height="897" alt="Screenshot 2026-12-30 102539" src="https://github.com/user-attachments/assets/06bf3b50-7198-4e5e-b1c4-6c04c156a519" />
+<img width="745" height="760" alt="Screenshot 2026-12-29 103245" src="https://github.com/user-attachments/assets/395ccd64-a2fc-4a07-9a8c-763c355ce928" />
 
-i made a webstie originally for more gaems but i only managed t o make one game TETRIS
+# What is Bajonisics Games ?
 
-the game is prety straight forward you press view at the main page tahn you press play game
+bajonisics games is a cool and hopefully cool website i made (for fun) where you can play lots of games! (rn theres only Tetris tho :/)
 
-you can start the game by pressing the arrow up button wich makes the blocks fall fast
+# how do you play?
 
-i couldnt make it so the blocks fall automatically so thaese are the instruction:
+rn you can play the game and visit the site by goin to https://bajonic.github.io/bajonisics-games/ then if you want to play choose a game then: view > play game and you can start playin!
 
-arrow left : makes the block move left
-arrow right : makes the block move right
-arrow down : as i just said makes the block fall => fall faster
-and finaly arrow up : rotates the blocks
+# Tetris Controlls
 
-to restart the you have to refresh the pgae because i couldnt make a restart button
+- arrow left : moves the blocks left
+- arrow right : moves the block right
+- arrow up : rotates the block
+- arrow down : makes the block fall faster
 
-maybe ill update the game later and even add more games untill then you can play this game
+i couldnt manage to make a restart button so you have to refresh the page to restart the game
 
-also there no go back button so you just have to go back to the last page
+you get 100 points per row 
 
-heres a previw of what the game looks like :D
+theres sadly no harder lvls
 
-<img width="745" height="760" alt="Screenshot 2026-12-29 103245" src="https://github.com/user-attachments/assets/57589b4d-dff4-4ef6-a76c-1f8175d91b34" />
+# Note
 
-this TETRIS also doesnt have lvls and it may have some bugs just a disclaimer !
+i tried to make more games but Tetris was already hard enough for me + im pretty new to codding
+
+# AI declaration
+
+i used some ai for the game function (so the block fall faster etc.)
+
+# Updates 
+
+i might update the game in the future but as in for right now theres only Tetris 
+i hope you can still have fun tho :>
+
+## author
+
+bajonix / bajonix
+
 
 
 
